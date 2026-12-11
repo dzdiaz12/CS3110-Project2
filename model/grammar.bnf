@@ -1,0 +1,64 @@
+Program        -> ClassDecl ObjectCreation CallList
+
+ClassDecl      -> 'class' ClassName '{' MethodList '}'
+
+MethodList     -> MethodDecl MethodList | ε
+
+MethodDecl     -> ReturnType MethodName '(' ParamList ')' Block
+
+ReturnType     -> 'int' | 'float' | 'void' | 'string'
+
+ParamList      -> Param ParamTail | ε
+
+ParamTail      -> ',' Param ParamTail | ε
+
+Param          -> Type IDENTIFIER
+
+Type           -> 'int' | 'float' | 'string'
+
+Block          -> '{' StmtList '}'
+
+StmtList       -> Stmt StmtList | ε
+
+Stmt           -> Assign | MethodCall | ReturnStmt
+
+Assign         -> IDENTIFIER '=' Expr ';'
+
+ReturnStmt     -> 'return' Expr ';' | 'return' ';'
+
+Expr           -> Term ExprTail
+
+ExprTail       -> '+' Term ExprTail
+                | '-' Term ExprTail
+                | ε
+
+Term           -> Factor TermTail
+
+TermTail       -> '*' Factor TermTail
+                | '/' Factor TermTail
+                | ε
+
+Factor         -> IDENTIFIER
+                | NUMBER
+                | STRING_LITERAL
+                | '(' Expr ')'
+
+MethodCall     -> IDENTIFIER '.' MemberPath '(' ArgList ')' ';'
+
+MemberPath     -> IDENTIFIER MemberTail
+
+MemberTail     -> '.' IDENTIFIER MemberTail | ε
+
+ArgList        -> Expr ArgTail | ε
+
+ArgTail        -> ',' Expr ArgTail | ε
+
+ClassName      -> IDENTIFIER
+
+MethodName     -> IDENTIFIER
+
+ObjectCreation -> ClassName IDENTIFIER '=' 'new' ClassName '(' ')' ';'
+
+CallList       -> MethodCall CallTail
+
+CallTail       -> MethodCall CallTail | ε

@@ -1,28 +1,64 @@
-# Class Definition and Object Instantiation Syntax Checker
+Class Definition and Object Instantiation Syntax Checker
 
-CS3110 Group Project 2 that uses a Context-Free Grammar (CFG) to validate the syntax of a simplified object-oriented programming language.
+1. Project Overview
 
-## Features
-- Validate class declarations.
-- Validate method definitions, return types, and parameters.
-- Validate object instantiation using the `new` keyword.
-- Validate method calls and arguments.
-- Validate assignment statements and arithmetic expressions.
-- Detect and report invalid syntax.
+CS3110 Group Project 2 uses a Context-Free Grammar (CFG) to validate the syntax of a simplified object-oriented programming language.
 
-## Implementation
-The project is implemented in Java and consists of two main components:
+The syntax checker is designed to validate:
 
-- **Lexer:** Converts source code into individual tokens.
-- **Parser:** Validates the sequence of tokens against the context-free grammar.
+Class declarations
 
-## Project Structure
-- `Main.java` - Main program and user input.
-- `TokenType.java` - Enumeration of token types.
-- `Token.java` - Represents an individual token.
-- `Lexer.java` - Tokenizes the input program.
-- `Parser.java` - Validates syntax using the CFG.
-- `TestCases.java` - Tests valid and invalid input programs.
+Method definitions
 
-## To Run
-TBD
+Return types and parameters
+
+Object instantiation
+
+Method calls and arguments
+
+Assignment statements and arithmetic expressions
+
+2. Prerequisites
+
+Java Development Kit (JDK) 17 or newer (recommended)
+
+Git
+
+Terminal or command-line interface
+
+No external Java libraries are required for the lexer.
+
+3. Build
+
+Run the following commands from the repository root:
+
+mkdir -p out
+javac -d out src/*.java tests/LexerTest.java
+
+4. Run on One Input
+
+The lexer can currently be tested using:
+
+java -cp out LexerTest
+
+Full syntax checker execution instructions will be added once the parser and main program are completed.
+
+5. Reproduce Report Tables
+
+The complete test suite will contain at least 25 test cases covering valid syntax, invalid syntax, boundary cases, nested expressions, and error handling.
+
+Instructions for running the complete test suite will be added after integration.
+
+Repository Structure
+
+src/ — Java source code
+
+model/ — Formal context-free grammar
+
+tests/ — Test cases and test runner
+
+results/ — Recorded test results
+
+docs/ — Project report and diagrams
+
+LICENSE — MIT License
