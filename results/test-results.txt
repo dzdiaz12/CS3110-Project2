@@ -1,0 +1,139 @@
+Test 1: Professor example
+Expected: VALID
+Actual: VALID
+Result: PASS
+--------------------------------
+Test 2: Empty class
+Expected: VALID
+Actual: VALID
+Result: PASS
+--------------------------------
+Test 3: Empty method body
+Expected: VALID
+Actual: VALID
+Result: PASS
+--------------------------------
+Test 4: Multiple parameters
+Expected: VALID
+Actual: VALID
+Result: PASS
+--------------------------------
+Test 5: Assignment
+Expected: VALID
+Actual: VALID
+Result: PASS
+--------------------------------
+Test 6: Arithmetic precedence
+Expected: VALID
+Actual: VALID
+Result: PASS
+--------------------------------
+Test 7: Nested expressions
+Expected: VALID
+Actual: VALID
+Result: PASS
+--------------------------------
+Test 8: Decimal numbers
+Expected: VALID
+Actual: VALID
+Result: PASS
+--------------------------------
+Test 9: String literal
+Expected: VALID
+Actual: VALID
+Result: PASS
+--------------------------------
+Test 10: Void return
+Expected: VALID
+Actual: VALID
+Result: PASS
+--------------------------------
+Test 11: Chained member names
+Expected: VALID
+Actual: VALID
+Result: PASS
+--------------------------------
+Test 12: Multiple method calls
+Expected: VALID
+Actual: VALID
+Result: PASS
+--------------------------------
+Test 13: Empty input
+Expected: INVALID
+Actual: INVALID
+Result: PASS
+Error: Line 1: Expected CLASS, but found EOF ()
+--------------------------------
+Test 14: Single token
+Expected: INVALID
+Actual: INVALID
+Result: PASS
+Error: Line 1: Expected IDENTIFIER, but found EOF ()
+--------------------------------
+Test 15: Missing class brace
+Expected: INVALID
+Actual: INVALID
+Result: PASS
+Error: Line 1: Expected RIGHT_BRACE, but found IDENTIFIER (A)
+--------------------------------
+Test 16: Missing semicolon
+Expected: INVALID
+Actual: INVALID
+Result: PASS
+Error: Line 1: Expected SEMICOLON, but found RIGHT_BRACE (})
+--------------------------------
+Test 17: Missing parameter comma
+Expected: INVALID
+Actual: INVALID
+Result: PASS
+Error: Line 1: Expected RIGHT_PAREN, but found INT (int)
+--------------------------------
+Test 18: Void parameter
+Expected: INVALID
+Actual: INVALID
+Result: PASS
+Error: Line 1: Expected a parameter type, but found VOID (void)
+--------------------------------
+Test 19: Trailing argument comma
+Expected: INVALID
+Actual: INVALID
+Result: PASS
+Error: Line 1: Expected an expression, but found RIGHT_PAREN ())
+--------------------------------
+Test 20: Unbalanced parentheses
+Expected: INVALID
+Actual: INVALID
+Result: PASS
+Error: Line 1: Expected RIGHT_PAREN, but found SEMICOLON (;)
+--------------------------------
+Test 21: Invalid character
+Expected: INVALID
+Actual: INVALID
+Result: PASS
+Error: Unexpected character '@' at line 1
+--------------------------------
+Test 22: Unterminated string
+Expected: INVALID
+Actual: INVALID
+Result: PASS
+Error: Unterminated string at line 1
+--------------------------------
+Test 23: Missing new keyword
+Expected: INVALID
+Actual: INVALID
+Result: PASS
+Error: Line 1: Expected NEW, but found IDENTIFIER (A)
+--------------------------------
+Test 24: Constructor arguments
+Expected: INVALID
+Actual: INVALID
+Result: PASS
+Error: Line 1: Expected RIGHT_PAREN, but found NUMBER (5)
+--------------------------------
+Test 25: Missing method call
+Expected: INVALID
+Actual: INVALID
+Result: PASS
+Error: Line 1: Expected IDENTIFIER, but found EOF ()
+--------------------------------
+Tests passed: 25/25

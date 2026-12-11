@@ -1,64 +1,100 @@
-Class Definition and Object Instantiation Syntax Checker
+# Class Definition and Object Instantiation Syntax Checker
 
-1. Project Overview
+## 1. Project Overview
 
-CS3110 Group Project 2 uses a Context-Free Grammar (CFG) to validate the syntax of a simplified object-oriented programming language.
+CS3110 Group Project 2 implements a syntax checker for a simplified object-oriented programming language using a Context-Free Grammar (CFG).
 
-The syntax checker is designed to validate:
+The program uses a lexer and recursive-descent parser to validate:
 
-Class declarations
+- Class declarations
+- Method definitions
+- Return types and parameters
+- Object instantiation
+- Method calls and arguments
+- Assignment statements
+- Return statements
+- Arithmetic and nested expressions
+- String and numeric literals
 
-Method definitions
+The program reports whether the input is syntactically valid and provides descriptive error messages with line numbers for invalid inputs.
 
-Return types and parameters
+## 2. Prerequisites
 
-Object instantiation
+- Java Development Kit (JDK) 17 or newer recommended
+- Git
+- Command-line terminal
 
-Method calls and arguments
+No external libraries are required.
 
-Assignment statements and arithmetic expressions
-
-2. Prerequisites
-
-Java Development Kit (JDK) 17 or newer (recommended)
-
-Git
-
-Terminal or command-line interface
-
-No external Java libraries are required for the lexer.
-
-3. Build
+## 3. Build
 
 Run the following commands from the repository root:
 
+```bash
 mkdir -p out
-javac -d out src/*.java tests/LexerTest.java
+javac -d out src/*.java tests/*.java
+```
 
-4. Run on One Input
+## 4. Run on One Input
 
-The lexer can currently be tested using:
+To enter source code interactively:
 
-java -cp out LexerTest
+```bash
+java -cp out Main
+```
 
-Full syntax checker execution instructions will be added once the parser and main program are completed.
+Enter the source code and type `END` on a separate line when finished.
 
-5. Reproduce Report Tables
+Example valid input:
 
-The complete test suite will contain at least 25 test cases covering valid syntax, invalid syntax, boundary cases, nested expressions, and error handling.
+```java
+class MyClass {
+    int add(int a, int b) {
+        return a + b;
+    }
+}
 
-Instructions for running the complete test suite will be added after integration.
+MyClass obj = new MyClass();
+obj.add(5, 10);
+```
 
-Repository Structure
+Alternatively, validate source code stored in a text file:
 
-src/ — Java source code
+```bash
+java -cp out Main input.txt
+```
 
-model/ — Formal context-free grammar
+## 5. Reproduce Test Results
 
-tests/ — Test cases and test runner
+Run the automated test suite:
 
-results/ — Recorded test results
+```bash
+java -cp out ParserTest
+```
 
-docs/ — Project report and diagrams
+The test suite contains 25 valid and invalid input cases covering grammar rules, nested expressions, boundary cases, and error handling.
 
-LICENSE — MIT License
+To save the test results:
+
+```bash
+mkdir -p results
+java -cp out ParserTest > results/test-results.txt
+```
+
+## Repository Structure
+
+- `src/` — Java source code
+- `model/grammar.bnf` — Formal context-free grammar
+- `tests/` — Automated test cases and test programs
+- `results/` — Recorded test results
+- `LICENSE` — MIT License
+
+## Limitations
+
+The syntax checker implements a simplified object-oriented language rather than the complete Java language. Semantic validation, including variable declarations, type compatibility, and method existence, is outside the project's scope.
+
+The original grammar was extended to support return statements, string literals, nested expressions, optional method bodies, and multiple method calls. Arithmetic productions were rewritten to resolve operator precedence ambiguity.
+
+## Use of Generative AI
+
+OpenAI ChatGPT was used to assist with the development of the lexer, token classes, recursive-descent parser, main program, grammar revisions, test cases, and documentation. The implementation was reviewed, compiled, and tested by Dylan Diaz.
