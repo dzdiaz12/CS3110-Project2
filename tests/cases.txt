@@ -1,0 +1,25 @@
+VALID|Professor example|class MyClass { int add(int a, int b) { return a + b; } void print() { System.out.println("Hello"); } } MyClass obj = new MyClass(); obj.add(5, 10); obj.print();
+VALID|Empty class|class A {} A a = new A(); a.run();
+VALID|Empty method body|class A { void run() {} } A a = new A(); a.run();
+VALID|Multiple parameters|class A { int add(int x, int y) { return x+y; } } A a = new A(); a.add(1,2);
+VALID|Assignment|class A { void run() { x = 5; } } A a = new A(); a.run();
+VALID|Arithmetic precedence|class A { int run() { return 2+3*4; } } A a = new A(); a.run();
+VALID|Nested expressions|class A { int run() { return ((((2+3)*4))); } } A a = new A(); a.run();
+VALID|Decimal numbers|class A { float run() { return 3.14; } } A a = new A(); a.run();
+VALID|String literal|class A { string run() { return "Hello"; } } A a = new A(); a.run();
+VALID|Void return|class A { void run() { return; } } A a = new A(); a.run();
+VALID|Chained member names|class A { void run() { System.out.println("Hello"); } } A a = new A(); a.run();
+VALID|Multiple method calls|class A { void run() {} } A a = new A(); a.run(); a.run();
+INVALID|Empty input|
+INVALID|Single token|class
+INVALID|Missing class brace|class A { void run() {} A a = new A(); a.run();
+INVALID|Missing semicolon|class A { int run() { return 5 } } A a = new A(); a.run();
+INVALID|Missing parameter comma|class A { int add(int x int y) {} } A a = new A(); a.add(1,2);
+INVALID|Void parameter|class A { void run(void x) {} } A a = new A(); a.run();
+INVALID|Trailing argument comma|class A {} A a = new A(); a.run(1,);
+INVALID|Unbalanced parentheses|class A {} A a = new A(); a.run((5+2);
+INVALID|Invalid character|class A { int run() { return 5@2; } } A a = new A(); a.run();
+INVALID|Unterminated string|class A { void run() { x = "Hello; } } A a = new A(); a.run();
+INVALID|Missing new keyword|class A {} A a = A(); a.run();
+INVALID|Constructor arguments|class A {} A a = new A(5); a.run();
+INVALID|Missing method call|class A {} A a = new A();
